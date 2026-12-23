@@ -232,12 +232,11 @@ def draw():
         prev = (x, y)
 
     # ---------- curled tail (left, behind body) ----------
-    cv.ring(196, 648, 86, 86, 46, FUR)
-    cv.ring(196, 648, 86, 86, 20, FUR_L, 255, 120, 300)
-    cv.ring(210, 640, 44, 44, 34, WHITE_FUR)
-    cv.ellipse(210, 640, 26, 26, C("#f7d9ae"))
-    cv.ring(196, 648, 104, 104, 7, FUR_D, 170, 60, 330)
-    cv.ellipse(262, 584, 34, 26, WHITE_FUR, 255, -0.6)       # white tail tip
+    cv.ring(188, 622, 82, 82, 44, FUR, 255, 30, 345)          # curled tail
+    cv.ring(202, 614, 50, 50, 36, FUR_L, 255, 90, 360)
+    cv.ring(214, 610, 24, 24, 26, WHITE_FUR, 255, 140, 360)
+    cv.ellipse(268, 566, 30, 22, WHITE_FUR, 255, -0.6)        # white tail tip
+    cv.ring(188, 622, 82, 82, 8, FUR_D, 150, 200, 330)        # tail shading
 
     # ---------- body + apron ----------
     cv.ellipse(438, 760, 238, 250, FUR)                     # torso
@@ -246,8 +245,8 @@ def draw():
     cv.poly([(322, 566), (554, 566), (566, 640), (310, 640)], TEAL_L)
     cv.capsule(348, 566, 402, 486, 20, TEAL_D)               # straps
     cv.capsule(528, 566, 474, 486, 20, TEAL_D)
-    cv.rrect(372, 716, 504, 806, 16, TEAL_D)                 # pocket
-    cv.rrect(372, 716, 504, 742, 12, TEAL_L)
+    cv.rrect(468, 676, 572, 750, 14, TEAL_D)                 # pocket
+    cv.rrect(468, 676, 572, 700, 10, TEAL_L)
     cv.heart(438, 664, 26, CREAM)                            # apron emblem
     cv.capsule(292, 648, 584, 648, 10, CREAM, 160)           # stitching
     # neckerchief
@@ -277,6 +276,8 @@ def draw():
     # cream brow spots (shiba markings)
     cv.ellipse(352, 330, 34, 18, WHITE_FUR, 230, -0.25)
     cv.ellipse(524, 330, 34, 18, WHITE_FUR, 230, 0.25)
+    cv.ring(438, 392, 212, 192, 10, FUR_D, 90, 150, 210)      # cheek shading
+    cv.ring(438, 392, 212, 192, 10, FUR_D, 90, -30, 30)
     # focused brows, angled down toward the cup
     cv.capsule(306, 356, 392, 378, 17, FUR_D)
     cv.capsule(570, 356, 484, 378, 17, FUR_D)
@@ -306,6 +307,12 @@ def draw():
     cv.ellipse(438, 590, 27, 21, GOLD)
     cv.ellipse(430, 583, 9, 6, C("#ffe1a0"))
 
+    cv.poly([(52, 700), (100, 700), (92, 744), (60, 744)], CORAL_D)
+    for lx, ly, rot in ((52, 674, -0.7), (76, 660, 0.0), (100, 674, 0.7),
+                        (64, 684, -0.35), (90, 684, 0.35)):
+        cv.ellipse(lx, ly, 26, 11, LEAF, 255, rot)
+    cv.ellipse(76, 672, 20, 9, LEAF_D, 200, 0.2)
+
     # ---------- counter ----------
     cv.rect(0, 792, W, H, TEAL_D)
     for i in range(6):
@@ -323,6 +330,9 @@ def draw():
         cv.ellipse(cx, 716 - (12 if i in (1, 2) else 0), r, r * 0.72,
                    C("#d98e3f") if i % 2 else C("#c97a2e"), 255, 0.3 - i * 0.18)
     cv.curve((104, 700), (140, 682), (168, 684), (196, 702), 6, WOOD_D, 160)
+    for sx in (112, 146, 180):
+        cv.curve((sx, 692), (sx + 8, 706), (sx + 8, 720), (sx, 732), 5, WOOD_D, 170)
+    cv.ellipse(146, 700, 34, 12, C("#f0b269"), 160, -0.15)    # baked highlight
 
     # ---------- arms, pitcher, cup ----------
     # left paw steadying the saucer
@@ -332,8 +342,8 @@ def draw():
     for i in range(3):
         cv.capsule(604 + i * 16, 704, 610 + i * 16, 728, 6, FUR_D, 200)
     # right arm raised, holding the pitcher
-    cv.capsule(548, 648, 700, 524, 78, FUR)
-    cv.capsule(548, 648, 700, 524, 30, FUR_L, 120)
+    cv.capsule(548, 648, 742, 536, 78, FUR)
+    cv.capsule(548, 648, 742, 536, 30, FUR_L, 120)
 
     # saucer + cup (foreground right)
     cv.ellipse(742, 780, 176, 36, C("#ffffff"))
@@ -347,8 +357,9 @@ def draw():
     cv.ellipse(742, 644, 124, 34, COFFEE)                    # coffee surface
     cv.ellipse(742, 644, 124, 34, COFFEE_D, 70)
     # latte art: heart + rosetta leaves in milk foam
-    cv.heart(742, 654, 52, MILK, 255, squash=0.55)
-    cv.heart(742, 654, 34, C("#f7e3c2"), 255, squash=0.55)
+    cv.heart(742, 656, 62, MILK, 255, squash=0.55)
+    cv.heart(742, 656, 42, C("#f7e3c2"), 255, squash=0.55)
+    cv.heart(742, 656, 24, MILK, 255, squash=0.55)
     for i, (dx, dy, rot) in enumerate(((-86, -8, -0.5), (-64, 8, -0.35),
                                        (86, -8, 0.5), (64, 8, 0.35))):
         cv.ellipse(742 + dx, 644 + dy, 22, 8, MILK, 220, rot)
@@ -360,29 +371,30 @@ def draw():
     cv.poly([(792, 470), (756, 594), (724, 588), (748, 460)], STEEL_D, 150)
     cv.ellipse(720, 450, 76, 24, STEEL_D, 255, 0.28)         # pitcher mouth
     cv.ellipse(720, 450, 64, 18, MILK, 255, 0.28)
-    cv.poly([(648, 428), (612, 470), (656, 486)], STEEL)     # spout
+    cv.poly([(652, 424), (606, 462), (618, 492), (662, 488)], STEEL)
+    cv.poly([(652, 424), (618, 492), (662, 488)], STEEL_D, 120)     # spout
     cv.ring(800, 518, 42, 52, 18, STEEL_D, 255, -100, 100)   # handle
     # paw gripping the handle
-    cv.ellipse(716, 514, 54, 44, WHITE_FUR, 255, 0.3)
+    cv.ellipse(778, 522, 46, 40, WHITE_FUR, 255, 0.3)
     for i in range(3):
-        cv.capsule(742 + i * 14, 486, 754 + i * 14, 514, 6, FUR_D, 200)
-    cv.ellipse(700, 498, 18, 13, PINK, 200, 0.3)             # paw pad
+        cv.capsule(796 + i * 13, 494, 806 + i * 13, 520, 6, FUR_D, 200)
+    cv.ellipse(762, 508, 16, 12, PINK, 200, 0.3)             # paw pad
 
     # the pour: one clean milk stream into the heart
-    cv.curve((638, 474), (664, 536), (706, 590), (738, 634), 13, MILK)
-    cv.curve((638, 474), (664, 536), (706, 590), (738, 634), 5, C("#ffffff"))
+    cv.curve((624, 486), (652, 544), (706, 592), (738, 634), 13, MILK)
+    cv.curve((624, 486), (652, 544), (706, 592), (738, 634), 5, C("#ffffff"))
     cv.ellipse(740, 636, 20, 7, MILK, 200)
     for dx, dy, r in ((-26, -16, 5), (24, -22, 4), (6, -34, 3)):
         cv.ellipse(740 + dx, 636 + dy, r, r, MILK, 220)      # splash droplets
 
     # steam curls
-    for sx, ph in ((664, 0), (742, 40), (820, 0)):
-        cv.curve((sx, 606), (sx - 26, 566), (sx + 26, 540), (sx - 6, 500 + ph // 4),
-                 10, C("#ffffff"), 130)
+    for sx in (676, 824):
+        cv.curve((sx, 612), (sx - 22, 576), (sx + 22, 552), (sx - 4, 516),
+                 8, C("#cfe4e6"), 150)
 
     # scattered coffee beans on the counter
-    for bx, by, rot in ((512, 824, 0.5), (556, 846, -0.4), (934, 856, 0.8),
-                        (96, 852, 0.2), (300, 838, -0.7)):
+    for bx, by, rot in ((468, 780, 0.5), (516, 790, -0.4), (946, 782, 0.8),
+                        (292, 784, -0.7)):
         cv.ellipse(bx, by, 17, 12, COFFEE, 255, rot)
         cv.capsule(bx - 12 * math.cos(rot), by - 12 * math.sin(rot),
                    bx + 12 * math.cos(rot), by + 12 * math.sin(rot), 4, COFFEE_D)
