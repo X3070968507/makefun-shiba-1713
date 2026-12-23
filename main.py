@@ -236,6 +236,8 @@ def draw():
     cv.ring(196, 648, 86, 86, 20, FUR_L, 255, 120, 300)
     cv.ring(210, 640, 44, 44, 34, WHITE_FUR)
     cv.ellipse(210, 640, 26, 26, C("#f7d9ae"))
+    cv.ring(196, 648, 104, 104, 7, FUR_D, 170, 60, 330)
+    cv.ellipse(262, 584, 34, 26, WHITE_FUR, 255, -0.6)       # white tail tip
 
     # ---------- body + apron ----------
     cv.ellipse(438, 760, 238, 250, FUR)                     # torso
@@ -259,13 +261,15 @@ def draw():
         cv.poly([(ex - 72 * sx, 330), (ex + 30 * sx, 128), (ex + 86 * sx, 318)], FUR)
         cv.poly([(ex - 34 * sx, 306), (ex + 28 * sx, 176), (ex + 54 * sx, 300)], PINK)
         cv.poly([(ex - 72 * sx, 330), (ex + 30 * sx, 128), (ex + 8 * sx, 320)], FUR_D, 90)
-    # barista cap between ears
-    cv.ellipse(438, 196, 118, 52, CREAM)
-    cv.rrect(330, 196, 546, 232, 18, CORAL)
-    cv.heart(438, 196, 20, CORAL)
     # face
     cv.ellipse(438, 392, 216, 196, FUR)
     cv.ellipse(438, 330, 190, 140, FUR_L, 120)               # forehead light
+    # barista cap perched between the ears
+    cv.ellipse(438, 208, 112, 48, CREAM)
+    cv.ellipse(438, 196, 88, 36, C("#ffffff"), 170)
+    cv.rrect(334, 214, 542, 250, 17, CORAL)
+    cv.rrect(334, 214, 542, 228, 8, CORAL_D, 110)
+    cv.heart(438, 234, 17, CREAM, 255, squash=0.9)
     cv.ellipse(330, 470, 108, 92, WHITE_FUR)                 # cheeks
     cv.ellipse(546, 470, 108, 92, WHITE_FUR)
     cv.ellipse(438, 500, 128, 92, WHITE_FUR)                 # muzzle
@@ -279,9 +283,9 @@ def draw():
     # eyes looking down-right at the pour
     for ex in (356, 520):
         cv.ellipse(ex, 410, 37, 42, C("#ffffff"))
-        cv.ellipse(ex + 13, 424, 21, 24, C("#4a2c17"))
-        cv.ellipse(ex + 13, 424, 12, 14, NOSE)
-        cv.ellipse(ex + 19, 414, 6, 6, C("#ffffff"))
+        cv.ellipse(ex + 16, 428, 21, 24, C("#4a2c17"))
+        cv.ellipse(ex + 16, 428, 12, 14, NOSE)
+        cv.ellipse(ex + 22, 418, 6, 6, C("#ffffff"))
         cv.ring(ex, 410, 37, 42, 7, INK, 255, 180, 360)      # upper lid line
     # nose + mouth (tongue of concentration)
     cv.ellipse(472, 492, 40, 28, NOSE)
@@ -296,6 +300,11 @@ def draw():
     cv.ellipse(592, 492, 34, 18, PINK, 150, 0.2)
     for dx, dy in ((-70, 512), (-46, 528), (86, 512), (64, 528)):
         cv.ellipse(438 + dx, dy, 4, 4, FUR_D, 200)
+    # neckerchief knotted under the chin, over the apron
+    cv.poly([(348, 544), (438, 594), (528, 544), (438, 672)], CORAL)
+    cv.poly([(348, 544), (438, 594), (438, 672)], CORAL_D, 90)
+    cv.ellipse(438, 590, 27, 21, GOLD)
+    cv.ellipse(430, 583, 9, 6, C("#ffe1a0"))
 
     # ---------- counter ----------
     cv.rect(0, 792, W, H, TEAL_D)
@@ -317,58 +326,58 @@ def draw():
 
     # ---------- arms, pitcher, cup ----------
     # left paw steadying the saucer
-    cv.capsule(330, 690, 560, 756, 74, FUR)
-    cv.capsule(330, 690, 560, 756, 74, FUR_D, 50)
-    cv.ellipse(584, 762, 52, 38, WHITE_FUR, 255, -0.25)
+    cv.capsule(330, 690, 556, 718, 74, FUR)
+    cv.capsule(330, 690, 556, 718, 74, FUR_D, 50)
+    cv.ellipse(582, 724, 52, 38, WHITE_FUR, 255, -0.25)
     for i in range(3):
-        cv.capsule(606 + i * 16, 742, 612 + i * 16, 766, 6, FUR_D, 200)
+        cv.capsule(604 + i * 16, 704, 610 + i * 16, 728, 6, FUR_D, 200)
     # right arm raised, holding the pitcher
-    cv.capsule(548, 648, 700, 566, 78, FUR)
-    cv.capsule(548, 648, 700, 566, 30, FUR_L, 120)
+    cv.capsule(548, 648, 700, 524, 78, FUR)
+    cv.capsule(548, 648, 700, 524, 30, FUR_L, 120)
 
     # saucer + cup (foreground right)
-    cv.ellipse(742, 838, 176, 36, C("#ffffff"))
-    cv.ellipse(742, 830, 150, 28, C("#f3e2c8"))
-    cv.poly([(606, 700), (878, 700), (846, 826), (638, 826)], CORAL)
-    cv.poly([(606, 700), (680, 700), (664, 826), (638, 826)], CORAL_D, 120)
-    cv.ring(896, 758, 52, 58, 26, CORAL, 255, -95, 95)       # handle
-    cv.ring(896, 758, 52, 58, 10, CORAL_D, 120, -95, 95)
-    cv.heart(742, 772, 34, CREAM, 235, squash=0.9)           # cup emblem
-    cv.ellipse(742, 702, 138, 40, C("#ffffff"))              # rim
-    cv.ellipse(742, 702, 124, 34, COFFEE)                    # coffee surface
-    cv.ellipse(742, 702, 124, 34, COFFEE_D, 70)
+    cv.ellipse(742, 780, 176, 36, C("#ffffff"))
+    cv.ellipse(742, 772, 150, 28, C("#f3e2c8"))
+    cv.poly([(606, 642), (878, 642), (846, 768), (638, 768)], CORAL)
+    cv.poly([(606, 642), (680, 642), (664, 768), (638, 768)], CORAL_D, 120)
+    cv.ring(896, 700, 52, 58, 26, CORAL, 255, -95, 95)       # handle
+    cv.ring(896, 700, 52, 58, 10, CORAL_D, 120, -95, 95)
+    cv.heart(742, 714, 34, CREAM, 235, squash=0.9)           # cup emblem
+    cv.ellipse(742, 644, 138, 40, C("#ffffff"))              # rim
+    cv.ellipse(742, 644, 124, 34, COFFEE)                    # coffee surface
+    cv.ellipse(742, 644, 124, 34, COFFEE_D, 70)
     # latte art: heart + rosetta leaves in milk foam
-    cv.heart(742, 712, 52, MILK, 255, squash=0.55)
-    cv.heart(742, 712, 34, C("#f7e3c2"), 255, squash=0.55)
+    cv.heart(742, 654, 52, MILK, 255, squash=0.55)
+    cv.heart(742, 654, 34, C("#f7e3c2"), 255, squash=0.55)
     for i, (dx, dy, rot) in enumerate(((-86, -8, -0.5), (-64, 8, -0.35),
                                        (86, -8, 0.5), (64, 8, 0.35))):
-        cv.ellipse(742 + dx, 702 + dy, 22, 8, MILK, 220, rot)
-    cv.capsule(742, 678, 742, 690, 7, MILK, 230)
+        cv.ellipse(742 + dx, 644 + dy, 22, 8, MILK, 220, rot)
+    cv.capsule(742, 620, 742, 632, 7, MILK, 230)
 
     # milk pitcher, tilted over the cup
-    cv.poly([(648, 470), (792, 512), (756, 636), (664, 620)], STEEL)
-    cv.poly([(648, 470), (706, 484), (692, 626), (664, 620)], STEEL_L, 170)
-    cv.poly([(792, 512), (756, 636), (724, 630), (748, 502)], STEEL_D, 150)
-    cv.ellipse(720, 492, 76, 24, STEEL_D, 255, 0.28)         # pitcher mouth
-    cv.ellipse(720, 492, 64, 18, MILK, 255, 0.28)
-    cv.poly([(648, 470), (612, 512), (656, 528)], STEEL)     # spout
-    cv.ring(800, 560, 42, 52, 18, STEEL_D, 255, -100, 100)   # handle
+    cv.poly([(648, 428), (792, 470), (756, 594), (664, 578)], STEEL)
+    cv.poly([(648, 428), (706, 442), (692, 584), (664, 578)], STEEL_L, 170)
+    cv.poly([(792, 470), (756, 594), (724, 588), (748, 460)], STEEL_D, 150)
+    cv.ellipse(720, 450, 76, 24, STEEL_D, 255, 0.28)         # pitcher mouth
+    cv.ellipse(720, 450, 64, 18, MILK, 255, 0.28)
+    cv.poly([(648, 428), (612, 470), (656, 486)], STEEL)     # spout
+    cv.ring(800, 518, 42, 52, 18, STEEL_D, 255, -100, 100)   # handle
     # paw gripping the handle
-    cv.ellipse(716, 556, 54, 44, WHITE_FUR, 255, 0.3)
+    cv.ellipse(716, 514, 54, 44, WHITE_FUR, 255, 0.3)
     for i in range(3):
-        cv.capsule(742 + i * 14, 528, 754 + i * 14, 556, 6, FUR_D, 200)
-    cv.ellipse(700, 540, 18, 13, PINK, 200, 0.3)             # paw pad
+        cv.capsule(742 + i * 14, 486, 754 + i * 14, 514, 6, FUR_D, 200)
+    cv.ellipse(700, 498, 18, 13, PINK, 200, 0.3)             # paw pad
 
     # the pour: one clean milk stream into the heart
-    cv.curve((640, 516), (668, 584), (706, 640), (738, 690), 13, MILK)
-    cv.curve((640, 516), (668, 584), (706, 640), (738, 690), 5, C("#ffffff"))
-    cv.ellipse(740, 692, 20, 7, MILK, 200)
+    cv.curve((638, 474), (664, 536), (706, 590), (738, 634), 13, MILK)
+    cv.curve((638, 474), (664, 536), (706, 590), (738, 634), 5, C("#ffffff"))
+    cv.ellipse(740, 636, 20, 7, MILK, 200)
     for dx, dy, r in ((-26, -16, 5), (24, -22, 4), (6, -34, 3)):
-        cv.ellipse(740 + dx, 692 + dy, r, r, MILK, 220)      # splash droplets
+        cv.ellipse(740 + dx, 636 + dy, r, r, MILK, 220)      # splash droplets
 
     # steam curls
     for sx, ph in ((664, 0), (742, 40), (820, 0)):
-        cv.curve((sx, 664), (sx - 26, 622), (sx + 26, 596), (sx - 6, 552 + ph // 4),
+        cv.curve((sx, 606), (sx - 26, 566), (sx + 26, 540), (sx - 6, 500 + ph // 4),
                  10, C("#ffffff"), 130)
 
     # scattered coffee beans on the counter
